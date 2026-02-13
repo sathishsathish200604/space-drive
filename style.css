@@ -1,0 +1,292 @@
+/* ============================================
+   SPACE DRIVE - STYLE.CSS
+   A clean, beginner-friendly stylesheet
+   ============================================ */
+
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(to bottom, #000000, #0a0a2e, #16213e);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== GAME CONTAINER ===== */
+#game-container {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    border: 3px solid #00ffff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #0066ff;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #000428, #004e92);
+}
+
+/* ===== GAME AREA (Where gameplay happens) ===== */
+#game-area {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent);
+    background-size: 200% 200%;
+    animation: stars-move 20s linear infinite;
+}
+
+/* Animated starfield effect */
+@keyframes stars-move {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 0 200%;
+    }
+}
+
+/* ===== PLAYER SPACESHIP ===== */
+#player {
+    position: absolute;
+    bottom: 30px;
+    /* Left position will be set dynamically by JavaScript */
+    width: 40px;
+    height: 50px;
+    background: linear-gradient(to bottom, #00d4ff, #0088ff);
+    clip-path: polygon(50% 0%, 100% 100%, 50% 85%, 0% 100%);
+    box-shadow: 0 0 15px #00d4ff;
+    transition: left 0.1s ease-out;
+    z-index: 10;
+}
+
+/* Add a glow effect to player */
+#player::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 10px;
+    background: radial-gradient(circle, #ff6600, transparent);
+    border-radius: 50%;
+    animation: engine-glow 0.3s ease-in-out infinite alternate;
+}
+
+/* Engine glow animation */
+@keyframes engine-glow {
+    from {
+        opacity: 0.5;
+        transform: translateX(-50%) scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.2);
+    }
+}
+
+/* ===== OBSTACLES (Asteroids) ===== */
+.obstacle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #8b4513, #654321);
+    border-radius: 50%;
+    box-shadow: 
+        inset -5px -5px 10px rgba(0, 0, 0, 0.5),
+        0 0 10px rgba(139, 69, 19, 0.8);
+    animation: rotate-asteroid 2s linear infinite;
+}
+
+/* Add crater-like details to asteroids */
+.obstacle::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    top: 8px;
+    left: 10px;
+}
+
+.obstacle::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    bottom: 10px;
+    right: 8px;
+}
+
+/* Rotating asteroid animation */
+@keyframes rotate-asteroid {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== UI OVERLAY ===== */
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Allow buttons to be clickable */
+#ui-overlay button {
+    pointer-events: auto;
+}
+
+/* ===== SCORE DISPLAY ===== */
+#score-display,
+#high-score-display {
+    position: absolute;
+    top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    pointer-events: none;
+}
+
+#score-display {
+    left: 20px;
+}
+
+#high-score-display {
+    right: 20px;
+}
+
+/* ===== START SCREEN ===== */
+#start-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 40px;
+    border-radius: 10px;
+    border: 2px solid #00ffff;
+}
+
+#start-screen h1 {
+    font-size: 36px;
+    color: #00ffff;
+    text-shadow: 0 0 20px #00ffff;
+    margin-bottom: 20px;
+}
+
+#start-screen p {
+    font-size: 14px;
+    margin: 10px 0;
+    color: #aaaaaa;
+}
+
+/* ===== GAME OVER SCREEN ===== */
+#game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border-radius: 10px;
+    border: 3px solid #ff0000;
+    box-shadow: 0 0 20px #ff0000;
+}
+
+#game-over h1 {
+    font-size: 36px;
+    color: #ff0000;
+    text-shadow: 0 0 20px #ff0000;
+    margin-bottom: 20px;
+}
+
+#game-over p {
+    font-size: 20px;
+    margin: 15px 0;
+    color: #ffffff;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    background: linear-gradient(to bottom, #00ffff, #0088ff);
+    color: #000000;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 30px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00ffff;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #00ffff, #00ccff);
+    box-shadow: 0 0 20px #00ffff;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* ===== HIDDEN CLASS ===== */
+.hidden {
+    display: none !important;
+}
+
+/* ===== INSTRUCTIONS (Below game) ===== */
+#instructions {
+    margin-top: 20px;
+    text-align: center;
+    color: #aaaaaa;
+}
+
+#instructions h3 {
+    color: #00ffff;
+    margin-bottom: 10px;
+}
+
+#instructions p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 500px) {
+    #game-container {
+        width: 90vw;
+        height: 70vh;
+    }
+}
